@@ -118,3 +118,71 @@ body:has(>.contact-action)>a.wa{order:6}
 .content .row>.col-md-1{display:none}
 .about-us-section-new .sub-menu{display:block;position:static;box-shadow:none;max-height:none}
 .about-us-section-new .sub-menu a{padding-block:5px}
+
+/* Industrial accents and motion. The default layout always shows the full content. */
+.contact-action,.dlab-bnr-inr{position:relative;isolation:isolate;overflow:clip}
+.contact-action::before,.dlab-bnr-inr::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 63%,#7fcdff35 63.1%,transparent 63.3%),
+             linear-gradient(115deg,transparent 70%,#1284d525 70%,#0088ff08 88%,transparent 88%);
+}
+.contact-action h1::before,.dlab-bnr-inr h1::before,.section-head .title::after{
+  content:"";display:block;width:78px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#ffcb29 72%,transparent 72% 79%,#ffcb29 79% 88%,transparent 88% 94%,#ffcb29 94%);
+  margin-bottom:20px;transform-origin:left center;
+}
+.section-head .title::after{margin:16px 0 0}
+.service-media-bx .dlab-media{overflow:clip;border-radius:9px 9px 0 0}
+.navbar-nav>li>a{position:relative}
+.navbar-nav>li>a::before{
+  content:"";position:absolute;bottom:5px;left:0;right:0;height:3px;background:#076ac9;
+  transform:scaleX(0);transform-origin:left;border-radius:2px;
+}
+.navbar-nav>li>a:is(:hover,:focus-visible,[aria-expanded=true])::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes udly-rise{
+    from{opacity:.45;translate:0 16px}
+    to{opacity:1;translate:0 0}
+  }
+  @keyframes udly-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes udly-light{from{transform:translateX(-24%);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes udly-menu{from{opacity:.5;translate:0 -7px}to{opacity:1;translate:0 0}}
+  @keyframes udly-enter{from{opacity:.7;translate:0 20px}to{opacity:1;translate:0 0}}
+  .contact-action::before,.dlab-bnr-inr::before{animation:udly-light 1.25s cubic-bezier(.22,1,.36,1) both}
+  .contact-action h1,.dlab-bnr-inr h1,.about-us-section-new h1{animation:udly-rise .55s ease-out both}
+  .contact-action h1::before,.dlab-bnr-inr h1::before{animation:udly-line .65s .1s ease-out both}
+  .contact-no,.breadcrumb-row{animation:udly-rise .5s .12s ease-out both}
+  .header-nav.open,.navbar-nav [aria-expanded=true]+.sub-menu,#sidebar2[open] ul{animation:udly-menu .2s ease-out}
+  .navbar-nav>li>a::before,.navbar-nav a[aria-expanded]::after{transition:transform .22s ease}
+  .navbar-nav a[aria-expanded=true]::after{transform:rotate(225deg)}
+  .navbar-toggler span{transition:transform .22s ease,opacity .2s}
+  .navbar-toggler[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+  .navbar-toggler[aria-expanded=true] span:nth-child(2){opacity:0}
+  .navbar-toggler[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+  .site-button,.wa,.enquiry-wa{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .site-button:active,.wa:active,.enquiry-wa:active{transform:scale(.97)}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 30%){
+    .about-ser-carousel>.item,.service-box,.our-story,.our-story-thum,.counter-style-5,
+    .dlab-team1,.content .row:has(img),.expertise,.section-head,.ft-contact-bx{
+      animation:udly-enter 1s linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 30%;
+    }
+    .section-head .title::after{
+      animation:udly-line 1s ease-out both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+  }
+  @media (hover:hover) and (pointer:fine){
+    .service-media-bx,.service-box,.dlab-team1,.expertise{
+      transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+    }
+    .service-media-bx:is(:hover,:focus-within),.service-box:hover,.dlab-team1:hover,.expertise:hover{
+      transform:translateY(-5px);box-shadow:0 16px 34px #072c521c;border-color:#80b6e6;
+    }
+    .service-media-bx img,.client-logo img,.dlab-team1 img{transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+    .service-media-bx:hover img,.client-logo:hover img,.dlab-team1:hover img{transform:scale(1.045)}
+    .site-button:hover,.enquiry-wa:hover,.wa:hover{transform:translateY(-2px);box-shadow:0 7px 16px #001c3830}
+  }
+}
