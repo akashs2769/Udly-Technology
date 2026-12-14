@@ -1,17 +1,64 @@
-const names={"cyclone-filteration-system": "Cyclone Filtration System", "paper-band": "Paper Band Filter", "smart-mag": "Smart Mag Magnetic Filter", "sludge-master": "Sludge Master", "oil-skimmer": "Oil Skimmers", "disc-filter": "Disc Filter", "centralised-filtration-system": "Centralised Filtration System", "filter-housing": "Filter Housings", "filter-for-honing-machine": "Honing Machine Oil Filter", "rotary-self-cleaning-filter": "Rotary Self-Cleaning Filter", "filter-media-spare-part": "Filter Media & Spare Parts", "fume-and-dust-cleaner": "Fume & Dust Cleaner", "automotive-industry": "Automotive & Aerospace", "bearing-industry": "Bearings", "steel-industry": "Steel", "bright_bar_industry": "Bright Bars", "aluminum_manufacturing": "Aluminium Manufacturing", "copper_brass_mfg": "Copper & Brass", "chemical-industry": "Chemical Processing", "water_treatment": "Water Treatment & Agriculture", "cleaning-industry": "Cleaning Machines", "index": "Industrial Coolant Filtration Systems", "about": "About Udly Technology", "whatweoffer": "Products", "contact": "Contact Us", "client": "Our Clients", "product_sitemap": "Site Directory", "blog": "Coolant Filtration Guide", "bag_filter-housing": "Bag Filter Housing", "centralise_coolant_filtration_system": "Centralised Coolant Filtration", "compact_band_coolant_filter": "Compact Band Coolant Filter", "compact_band_filter": "Compact Band Filter", "coolant_filtration_system": "Coolant Filtration System", "cyclone_coolant_filtration_system": "Cyclone Coolant Filtration System", "cyclone_filter": "Cyclone Filter", "duplex_filter-housing": "Duplex Filter Housing", "grinding_coolan_filtration_system": "Grinding Coolant Filtration System", "magnetic_coolant_filter": "Magnetic Coolant Filter", "magnetic_coolant_filtration_system": "Magnetic Coolant Filtration System", "magnetic_separator": "Magnetic Separator", "paper_band_coolant_filtration_system": "Paper Band Coolant Filtration System", "paper_band_cum_magnetic_separator": "Paper Band with Magnetic Separator", "rare_earth_magnetic_coolant_filter": "Rare Earth Magnetic Coolant Filter", "rare_earth_magnetic_separator": "Rare Earth Magnetic Separator", "s_s_filter-housing": "Stainless Steel Filter Housing"};
-const menu=document.querySelector('#menu'),nav=document.querySelector('nav');
-function toggle(state){menu.setAttribute('aria-expanded',state);nav.classList.toggle('open',state)}
-menu.onclick=()=>toggle(!nav.classList.contains('open'));
-nav.onclick=()=>toggle(false);
-document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}};
+const toggle=document.querySelector('.navbar-toggler');
+const nav=document.querySelector('.header-nav');
+const submenus=[...nav.querySelectorAll('a[aria-expanded]')];
+function collapse(){
+  submenus.forEach(a=>a.setAttribute('aria-expanded','false'));
+}
+function hideMenu(){
+  collapse();
+  toggle.setAttribute('aria-expanded','false');
+  nav.classList.remove('open');
+}
+toggle.onclick=()=>{
+  collapse();
+  toggle.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+};
+submenus.forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  const open=a.getAttribute('aria-expanded')==='true';
+  collapse();
+  a.setAttribute('aria-expanded',String(!open));
+});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))hideMenu()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    const active=submenus.find(a=>a.getAttribute('aria-expanded')==='true');
+    if(active){collapse();active.focus()}
+    else if(nav.classList.contains('open')){hideMenu();toggle.focus()}
+  }
+});
+const invitation=document.querySelector('dialog.popup');
+if(invitation){
+  invitation.querySelector('.close-btn').onclick=()=>invitation.close();
+  invitation.setAttribute('aria-label','Invitation');
+  invitation.show();
+}
+const wa=document.createElement('a');
+wa.className='wa';
+wa.href='https://wa.me/919867510745';
+wa.setAttribute('aria-label','WhatsApp');
+wa.innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23A12 12 0 1 1 11 27L4 29Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 10q-2 3 3 8t8 3l1-3-4-2-2 2-3-4 1-1-2-4Z" fill="currentColor"/></svg>';
+document.body.append(wa);
 const form=document.querySelector('form');
 if(form){
- const key=new URLSearchParams(location.search).get('product');
- form.elements.product.value=Object.hasOwn(names,key)?names[key]:'';
- form.onsubmit=e=>{
- e.preventDefault();
- const f=Object.fromEntries(new FormData(form));
- const msg=encodeURIComponent(['Enquiry: '+f.product,f.details,f.person,f.reply].join('\n'));
- location.href=(e.submitter?.value==='wa'?'https://wa.me/919867510745?text=':'mailto:udlysales@gmail.com?subject=Product%20enquiry&body=')+msg;
- };
+  const display=document.querySelector('#captchaimg');
+  const field=form.elements.captcha_input;
+  const refresh=()=>{
+    display.textContent=String(Math.floor(10000+Math.random()*90000));
+    field.value='';
+    field.pattern=display.textContent;
+  };
+  refresh();
+  form.querySelector('a[href="#captchaimg"]').onclick=e=>{e.preventDefault();refresh();field.focus()};
+  const button=document.createElement('button');
+  button.type='submit';
+  button.className='enquiry-wa';
+  button.textContent='WhatsApp';
+  form.querySelector('button[type=submit]').after(button);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(form));
+    const message=encodeURIComponent([f.name,f.phone,f.email,f.msg].join('\n'));
+    location.href=(event.submitter===button?wa.href+'?text=':'mailto:udlysales@gmail.com?subject=Enquiry&body=')+message;
+  });
 }
