@@ -161,19 +161,6 @@ body:has(>.contact-action)>a.wa{order:6}
   .navbar-toggler[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
   .site-button,.wa,.enquiry-wa{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
   .site-button:active,.wa:active,.enquiry-wa:active{transform:scale(.97)}
-  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 30%){
-    .about-ser-carousel>.item,.service-box,.our-story,.our-story-thum,.counter-style-5,
-    .dlab-team1,.content .row:has(img),.expertise,.section-head,.ft-contact-bx{
-      animation:udly-enter 1s linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 30%;
-    }
-    .section-head .title::after{
-      animation:udly-line 1s ease-out both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 100%;
-    }
-  }
   @media (hover:hover) and (pointer:fine){
     .service-media-bx,.service-box,.dlab-team1,.expertise{
       transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
@@ -186,3 +173,144 @@ body:has(>.contact-action)>a.wa{order:6}
     .site-button:hover,.enquiry-wa:hover,.wa:hover{transform:translateY(-2px);box-shadow:0 7px 16px #001c3830}
   }
 }
+
+/* ===================================================================
+   UDLY MOTION SYSTEM  (visual only - no content, text or layout change)
+   Content is always visible by default; animation classes are added by
+   site.js only to elements that are still below the fold.
+   =================================================================== */
+.udly-progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,#ffcb29,#ec9913 40%,#025dbb);transform-origin:left;transform:scaleX(0);
+  box-shadow:0 0 10px #ffcb2988}
+.udly-ripple{position:absolute;border-radius:50%;background:#ffffff59;pointer-events:none;transform:scale(0);
+  width:var(--s);height:var(--s);left:var(--x);top:var(--y);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
+.site-button,.enquiry-wa{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+a,button,summary{-webkit-tap-highlight-color:#025dbb1f}
+html{scroll-behavior:smooth}
+
+@media (prefers-reduced-motion:no-preference){
+  /* ---------- keyframes ---------- */
+  @keyframes udly-reveal{
+    from{opacity:0;translate:var(--x,0) var(--y,34px);scale:var(--sc,.97);filter:blur(var(--b,0px))}
+    to{opacity:1;translate:0 0;scale:1;filter:blur(0)}
+  }
+  @keyframes udly-pan{from{background-position:44% 50%}to{background-position:58% 50%}}
+  @keyframes udly-sweep{0%{translate:-130% 0}55%,100%{translate:230% 0}}
+  @keyframes udly-title{from{opacity:0;translate:0 26px;filter:blur(6px);letter-spacing:.02em}
+                         to{opacity:1;translate:0 0;filter:blur(0);letter-spacing:-.03em}}
+  @keyframes udly-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @keyframes udly-pulse{0%{box-shadow:0 0 0 0 #08754b99,0 5px 20px #082e5144}
+                        70%,100%{box-shadow:0 0 0 18px #08754b00,0 5px 20px #082e5144}}
+  @keyframes udly-pop{0%{scale:0;rotate:-40deg}70%{scale:1.15}100%{scale:1;rotate:0deg}}
+  @keyframes udly-ripple{to{transform:scale(1);opacity:0}}
+  @keyframes udly-shine{0%,70%{translate:-130% 0}100%{translate:230% 0}}
+  @keyframes udly-bar{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+  @keyframes udly-slide-in{from{opacity:0;translate:-14px 0}to{opacity:1;translate:0 0}}
+  @keyframes udly-icon{0%,100%{rotate:0deg;scale:1}50%{rotate:6deg;scale:1.08}}
+  @keyframes udly-fade{from{opacity:0}to{opacity:1}}
+
+  /* ---------- page load ---------- */
+  body{animation:udly-fade .5s ease-out backwards}
+  .top-bar{animation:udly-slide-in .6s ease-out backwards}
+  .main-bar .logo-header img{animation:udly-reveal .8s .1s cubic-bezier(.2,.7,.2,1) backwards}
+  .navbar-nav>li{animation:udly-reveal .6s cubic-bezier(.2,.7,.2,1) backwards;--y:-12px;--b:0px;--sc:1}
+  .navbar-nav>li:nth-child(1){animation-delay:.15s}.navbar-nav>li:nth-child(2){animation-delay:.22s}
+  .navbar-nav>li:nth-child(3){animation-delay:.29s}.navbar-nav>li:nth-child(4){animation-delay:.36s}
+  .navbar-nav>li:nth-child(5){animation-delay:.43s}.navbar-nav>li:nth-child(n+6){animation-delay:.5s}
+
+  /* ---------- hero sections ---------- */
+  @media (hover:hover) and (pointer:fine) and (min-width:1001px){
+    .contact-action,.dlab-bnr-inr{animation:udly-pan 22s ease-in-out infinite alternate}
+  }
+  .contact-action::after,.dlab-bnr-inr::after{
+    content:"";position:absolute;inset:0;width:38%;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg,transparent,#ffffff1f 50%,transparent);
+    transform:skewX(-18deg);animation:udly-sweep 7s 1s ease-in-out infinite}
+  .contact-action h1,.dlab-bnr-inr h1,.about-us-section-new h1{animation:udly-title .85s .1s cubic-bezier(.2,.7,.2,1) backwards}
+  .contact-action h1::before,.dlab-bnr-inr h1::before{
+    background-size:200% 100%;
+    animation:udly-line .7s .25s ease-out backwards,udly-bar 3.5s 1s ease-in-out infinite}
+  .contact-no h3,.contact-no .site-button{animation:udly-reveal .7s .4s cubic-bezier(.2,.7,.2,1) backwards;--y:18px}
+  .contact-no .site-button{animation-delay:.55s}
+  .breadcrumb-row{animation:udly-reveal .7s .35s cubic-bezier(.2,.7,.2,1) backwards;--y:16px}
+
+  /* ---------- scroll reveal (class added by site.js) ---------- */
+  .rv{opacity:0}
+  .rv.in{opacity:1;animation:udly-reveal .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+  .rv-l{--x:-48px;--y:0px}.rv-r{--x:48px;--y:0px}.rv-z{--y:0px;--sc:.88;--b:0px}.rv-d{--y:-26px}
+  .section-head .title::after{transform-origin:left center;transition:transform .9s .3s ease-out}
+  .section-head.rv:not(.in) .title::after{transform:scaleX(0)}
+  .rv.in .dlab-separator,.rv.in .icon-xl{animation:udly-fade .8s .3s ease-out backwards}
+
+  /* ---------- floating / attention elements ---------- */
+  .enquiry2 a:nth-of-type(1) img{animation:udly-float 3.4s ease-in-out infinite}
+  .enquiry2 a:nth-of-type(2) img{animation:udly-float 3.4s .6s ease-in-out infinite}
+  .enquiry2 img{transition:scale .25s ease}.enquiry2 a:hover img{scale:1.15}
+  .wa{animation:udly-pop .7s 1s cubic-bezier(.2,.9,.3,1.4) backwards,udly-pulse 2.6s 2s ease-out infinite}
+  .wa svg{transition:rotate .35s ease}.wa:hover svg{rotate:-12deg;scale:1.1}
+  .site-button::after,.enquiry-wa::after{
+    content:"";position:absolute;inset:0;width:45%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,#ffffff55,transparent);
+    transform:skewX(-20deg);translate:-130% 0}
+  .top-bar .site-button::after{animation:udly-shine 4.2s 1.5s ease-in-out infinite}
+  .site-button:hover::after,.enquiry-wa:hover::after{animation:udly-shine .9s ease-out 1}
+  .udly-ripple{animation:udly-ripple .6s ease-out forwards}
+
+  /* ---------- menus ---------- */
+  .header-nav.open{animation:udly-menu .3s ease-out}
+  .header-nav.open .navbar-nav>li{animation:udly-slide-in .35s ease-out backwards;--x:0}
+  .header-nav.open .navbar-nav>li:nth-child(2){animation-delay:.04s}.header-nav.open .navbar-nav>li:nth-child(3){animation-delay:.08s}
+  .header-nav.open .navbar-nav>li:nth-child(4){animation-delay:.12s}.header-nav.open .navbar-nav>li:nth-child(n+5){animation-delay:.16s}
+  [aria-expanded=true]+.sub-menu li{animation:udly-slide-in .32s ease-out backwards}
+  [aria-expanded=true]+.sub-menu li:nth-child(2){animation-delay:.03s}[aria-expanded=true]+.sub-menu li:nth-child(3){animation-delay:.06s}
+  [aria-expanded=true]+.sub-menu li:nth-child(4){animation-delay:.09s}[aria-expanded=true]+.sub-menu li:nth-child(5){animation-delay:.12s}
+  [aria-expanded=true]+.sub-menu li:nth-child(6){animation-delay:.15s}[aria-expanded=true]+.sub-menu li:nth-child(7){animation-delay:.18s}
+  [aria-expanded=true]+.sub-menu li:nth-child(8){animation-delay:.21s}[aria-expanded=true]+.sub-menu li:nth-child(n+9){animation-delay:.24s}
+  .sub-menu a{transition:background-color .2s,padding-left .22s ease,color .2s}
+  .sub-menu a:hover{padding-left:16px}
+  .popup[open]{animation:udly-reveal .55s cubic-bezier(.2,.7,.2,1) backwards;--y:30px;--b:0px}
+  .popup::backdrop{animation:udly-fade .4s ease-out}
+
+  /* ---------- cards, images, footer ---------- */
+  .service-media-bx,.service-box,.dlab-team1,.expertise,.content img,.client-logo{will-change:auto}
+  .service-box{position:relative;overflow:hidden}
+  .service-box::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#ffcb29,#025dbb);
+    transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+  .service-box:hover::before{transform:scaleX(1)}
+  .service-media-bx .dlab-media img{transition:transform .6s cubic-bezier(.2,.75,.25,1),filter .4s}
+  .service-media-bx:hover .dlab-media img{transform:scale(1.07);filter:saturate(1.12)}
+  .content img,figure img{transition:transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .4s ease}
+  .counter-style-5 .icon-cell i{display:inline-block}
+  .counter-style-5 h2{font-variant-numeric:tabular-nums}
+  .counter-style-5:hover .icon-cell i{animation:udly-icon .8s ease-in-out}
+  .content li{transition:translate .22s ease}
+  .footer2 a,#sidebar2 a,footer li a{transition:translate .22s ease,color .2s}
+  .footer2 li a:hover,#sidebar2 li a:hover,footer li a:hover{translate:5px 0}
+  .ft-contact-bx img{transition:transform .35s ease}.ft-contact-bx:hover img{transform:scale(1.15) rotate(-6deg)}
+  .dlab-social-icon a{transition:translate .2s ease,color .2s}.dlab-social-icon a:hover{translate:0 -3px}
+  .form-control,#captcha_code{transition:border-color .25s,box-shadow .25s,translate .25s}
+  .form-control:focus,#captcha_code:focus{outline:0;border-color:#025dbb;box-shadow:0 0 0 4px #025dbb26;translate:0 -2px}
+
+  /* ---------- desktop-only extras ---------- */
+  @media (hover:hover) and (pointer:fine){
+    .content img:hover,figure img:hover{transform:scale(1.025);box-shadow:0 18px 40px #072c5230}
+    .content li:hover{translate:4px 0}
+  }
+  /* ---------- touch / mobile ---------- */
+  @media (hover:none){
+    .service-media-bx,.service-box,.dlab-team1,.expertise{transition:transform .18s ease,box-shadow .18s ease}
+    .service-media-bx:active,.service-box:active,.dlab-team1:active,.expertise:active{transform:scale(.982);box-shadow:0 3px 10px #072c5226}
+    .site-button:active{transform:scale(.96)}
+    .navbar-nav>li>a:active{background:var(--ice)}
+    .content img:active{transform:scale(1.02)}
+  }
+  @media (max-width:700px){
+    .rv-l,.rv-r{--x:0px;--y:30px}          /* side slides become gentle rises on phones */
+    .rv.in{animation-duration:.7s}
+    .contact-action::after,.dlab-bnr-inr::after{width:60%}
+    .udly-progress{height:3px}
+    .wa{right:14px;bottom:14px}
+  }
+}
+/* Reduced-motion users get a calm page: progress bar and ripples are hidden */
+@media (prefers-reduced-motion:reduce){.udly-progress,.udly-ripple{display:none}html{scroll-behavior:auto}}
